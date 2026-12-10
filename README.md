@@ -1,8 +1,8 @@
 # context-bar
 
-> See the limit before you hit it.
+> A Claude Code status line for context and usage limits.
 
-A status line for Claude Code. Three bars show how full the context is, how much of your 5-hour session limit is used, and how much of your weekly limit is used. One file. No dependencies.
+Three bars show how full the context is, how much of your 5-hour session limit is used, and how much of your weekly limit is used. It is a single file with no dependencies.
 
 This is its output for a session at 224K tokens, an hour in, with two new commits:
 
@@ -36,12 +36,12 @@ Narrower still, the bars become bare percentages (`context 28%  │  session 11%
 
 The bar **fills** by Claude Code's own percentage, which counts toward the auto-compact point. It **changes color** at fixed token counts: yellow at 150K, orange at 300K, red at 500K.
 
-Those numbers sit well below a full 1M window on purpose. Anthropic reports strong long-context results for its recent models, so treat the colors as a conservative default. Independent research finds that models degrade as context grows, even when they pass simple retrieval tests:
+Those numbers sit well below a full 1M window on purpose. Anthropic reports strong long-context results for its recent models. Independent research finds that models degrade as context grows, even when they pass simple retrieval tests:
 
 - RULER (COLM 2024): "Despite achieving nearly perfect accuracy in the vanilla NIAH test, almost all models exhibit large performance drops as the context length increases" ([arXiv 2404.06654](https://arxiv.org/abs/2404.06654))
 - Chroma's Context Rot report: "NIAH underestimates what most long context tasks require in practice" ([Chroma](https://research.trychroma.com/context-rot))
 
-A high needle-in-a-haystack score is weak evidence of usable context. If your own work says the thresholds should sit elsewhere, change them (see Options).
+If your own work says the thresholds should sit elsewhere, change them (see Options).
 
 ## Install
 
@@ -53,7 +53,7 @@ curl -fsSL https://raw.githubusercontent.com/texastentialism/context-bar/main/co
   -o ~/.claude/statusline/context-bar.js
 ```
 
-Read the file before you run it, as you would any script from a stranger. Then check that it runs:
+Read the script before you run it. Then check that it runs:
 
 ```sh
 echo '{"context_window":{"used_percentage":42}}' | node ~/.claude/statusline/context-bar.js
@@ -87,7 +87,7 @@ Set these in front of the command, for example `"command": "CONTEXT_BAR_EMOJI=0 
 | `CONTEXT_BAR_EMOJI=0` | Hide the time-of-day glyph |
 | `CONTEXT_BAR_DEBUG=1` | Log what Claude Code sends to `~/.claude/statusline/debug.jsonl` |
 
-## Good To Know
+## Version And Plan Notes
 
 - **Context percentage:** from Claude Code 2.1.336, `used_percentage` counts toward the auto-compact window. On older versions it is a share of the full window, so the bar fills more slowly there. The colors use token counts on every version.
 - **Limit bars:** Claude Code sends usage limits only on Pro, Max, and Ultra plans, and only after the first response. Each limit can be absent on its own, and Claude Code drops one when its window resets. A bar shows only when its figure arrives.
@@ -112,7 +112,7 @@ cd context-bar
 node --test
 ```
 
-## How It Was Built
+## Credits
 
 Built with Claude Code.
 
