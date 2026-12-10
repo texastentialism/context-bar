@@ -303,7 +303,7 @@ if (typeof modelName === "string" && modelName) {
       .replace(/ \(1M context\)/, " 1M")
       .replace(/ context/, "")
       .replace(/Claude /, "")
-      .replace(/^claude-([a-z]+)-([\d-]+).*/, (_, fam, ver) => `${fam.charAt(0).toUpperCase()}${fam.slice(1)} ${ver.replace(/-/g, ".")}`),
+      .replace(/^claude-([a-z]+)-([\d-]+).*/, (_, fam, ver) => `${fam.charAt(0).toUpperCase()}${fam.slice(1)} ${ver.replace(/-\d{8}$/, "").replace(/-/g, ".")}`),
   );
 }
 

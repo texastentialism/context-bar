@@ -91,7 +91,8 @@ test("duration, cost, project, and model render in order", () => {
 });
 
 test("model ids are shortened", () => {
-  assert.match(run({ model: { id: "claude-sonnet-5-5-20261001" } }).plain, /Sonnet 5\.5/);
+  assert.match(run({ model: { id: "claude-sonnet-5-5-20261001" } }).plain, /Sonnet 5\.5(?![.\d])/);
+  assert.match(run({ model: { id: "claude-opus-4-1-20250805" } }).plain, /Opus 4\.1(?![.\d])/);
 });
 
 test("percentages outside 0 to 100 do not break the bar", () => {
